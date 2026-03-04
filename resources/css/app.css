@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════
+   SUIVI-DEC 2.0 — Thème CEEAC
+   Tailwind v3  •  PostCSS
+══════════════════════════════════════════════════════════════ */
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        color: #1f2937;
+    }
+
+    :focus-visible {
+        outline: 2px solid #003F87;
+        outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar          { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track    { background: #F5F7FA; }
+    ::-webkit-scrollbar-thumb    { background: #1A5CAD; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #003F87; }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   COMPOSANTS CEEAC
+────────────────────────────────────────────────────────── */
+@layer components {
+
+    /* ─── Boutons ──────────────────────────────────────── */
+
+    .btn-ceeac-primary {
+        @apply inline-flex items-center gap-2
+               px-5 py-2.5
+               bg-ceeac-yellow text-ceeac-blue-dark
+               text-sm font-bold rounded-lg
+               transition-all duration-150
+               hover:bg-yellow-400 hover:shadow-md
+               active:scale-95
+               focus-visible:outline-none focus-visible:ring-2
+               focus-visible:ring-ceeac-yellow focus-visible:ring-offset-2;
+    }
+
+    .btn-ceeac-secondary {
+        @apply inline-flex items-center gap-2
+               px-5 py-2.5
+               bg-white/15 text-white
+               text-sm font-semibold rounded-lg
+               border border-white/30
+               transition-all duration-150
+               hover:bg-white/25
+               backdrop-blur-sm;
+    }
+
+    .btn-ceeac-outline {
+        @apply inline-flex items-center gap-2
+               px-5 py-2.5
+               bg-transparent text-ceeac-blue
+               text-sm font-semibold rounded-lg
+               border-2 border-ceeac-blue
+               transition-all duration-150
+               hover:bg-ceeac-blue hover:text-white
+               focus-visible:outline-none focus-visible:ring-2
+               focus-visible:ring-ceeac-blue focus-visible:ring-offset-2;
+    }
+
+    /* ─── Cartes ───────────────────────────────────────── */
+
+    .card-ceeac {
+        @apply bg-white rounded-xl p-5
+               shadow-sm border border-gray-100
+               transition-shadow duration-200
+               hover:shadow-md;
+    }
+
+    /* ─── Navigation publique ──────────────────────────── */
+
+    .nav-link-public {
+        @apply text-blue-100 text-sm font-medium
+               transition-colors duration-150
+               hover:text-white;
+        position: relative;
+        padding-bottom: 2px;
+    }
+
+    .nav-link-public::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: #F9A825;
+        transform: scaleX(0);
+        transition: transform 150ms ease;
+        transform-origin: center;
+    }
+
+    .nav-link-public:hover::after,
+    .nav-link-public.active::after {
+        transform: scaleX(1);
+    }
+
+    .nav-link-public.active {
+        @apply text-white;
+    }
+
+    /* ─── Badges de statut ─────────────────────────────── */
+
+    .badge-blue {
+        @apply inline-flex items-center px-3 py-1
+               rounded-full text-xs font-semibold
+               bg-ceeac-blue-pale text-ceeac-blue;
+    }
+
+    .badge-green {
+        @apply inline-flex items-center px-3 py-1
+               rounded-full text-xs font-semibold
+               bg-ceeac-green-pale text-ceeac-green;
+    }
+
+    .badge-yellow {
+        @apply inline-flex items-center px-3 py-1
+               rounded-full text-xs font-semibold
+               bg-ceeac-yellow-pale text-ceeac-yellow;
+    }
+
+    .badge-red {
+        @apply inline-flex items-center px-3 py-1
+               rounded-full text-xs font-semibold
+               bg-ceeac-red-pale text-ceeac-red;
+    }
+
+    .badge-gray {
+        @apply inline-flex items-center px-3 py-1
+               rounded-full text-xs font-semibold
+               bg-gray-100 text-gray-600;
+    }
+
+    /* ─── Typographie de section ───────────────────────── */
+
+    .section-title {
+        @apply text-3xl font-black text-ceeac-blue-dark;
+    }
+
+    .section-subtitle {
+        @apply text-base text-gray-500 max-w-2xl leading-relaxed;
+    }
+
+    /* ─── Alertes flash ────────────────────────────────── */
+
+    .alert-success {
+        @apply flex items-start gap-3 p-4
+               bg-green-50 border border-ceeac-green
+               rounded-xl text-sm text-ceeac-green;
+    }
+
+    .alert-error {
+        @apply flex items-start gap-3 p-4
+               bg-red-50 border border-ceeac-red
+               rounded-xl text-sm text-ceeac-red;
+    }
+
+    .alert-warning {
+        @apply flex items-start gap-3 p-4
+               bg-yellow-50 border border-ceeac-yellow
+               rounded-xl text-sm text-yellow-800;
+    }
+
+    .alert-info {
+        @apply flex items-start gap-3 p-4
+               bg-ceeac-blue-pale border border-ceeac-blue
+               rounded-xl text-sm text-ceeac-blue-dark;
+    }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   UTILITAIRES CEEAC
+────────────────────────────────────────────────────────── */
+@layer utilities {
+
+    /* ─── Espacement de section ─────────────────────────── */
+
+    .section-py {
+        @apply py-16 lg:py-20;
+    }
+
+    /* ─── Fil tricolore institutionnel ──────────────────── */
+
+    .divider-ceeac {
+        height: 4px;
+        background: linear-gradient(
+            to right,
+            #003F87 0%,  #003F87 40%,
+            #F9A825 40%, #F9A825 70%,
+            #2E7D32 70%, #2E7D32 100%
+        );
+        flex-shrink: 0;
+    }
+
+    /* ─── Dégradé Hero ──────────────────────────────────── */
+
+    .hero-gradient {
+        background: linear-gradient(
+            135deg,
+            #003F87 0%,
+            #00296B 60%,
+            #1A5CAD 100%
+        );
+    }
+
+    /* ─── Motif pointillé Hero ──────────────────────────── */
+
+    .hero-pattern {
+        background-image: radial-gradient(
+            circle at 1px 1px,
+            rgba(255, 255, 255, 0.07) 1px,
+            transparent 0
+        );
+        background-size: 28px 28px;
+    }
+
+    /* ─── Ombre portée CEEAC ────────────────────────────── */
+
+    .shadow-ceeac {
+        box-shadow: 0 4px 24px rgba(0, 63, 135, 0.10);
+    }
+
+    .shadow-ceeac-lg {
+        box-shadow: 0 8px 40px rgba(0, 63, 135, 0.15);
+    }
+}

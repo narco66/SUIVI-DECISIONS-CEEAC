@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer require laravel/breeze --dev)",
+      "Bash(php artisan breeze:install blade --no-interaction)",
+      "Bash(composer require spatie/laravel-permission)",
+      "Bash(npm install)",
+      "Bash(php artisan route:list --path=app)",
+      "Bash(php artisan route:list --name=app)",
+      "Bash(php -l routes/web.php)",
+      "Bash(php artisan route:list --verbose)",
+      "Bash(php artisan tinker --execute=\"echo Route::has\\(''app.dashboard''\\) ? ''yes'' : ''no'';\")",
+      "Bash(php artisan tinker --execute=\"try { \\\\App\\\\Http\\\\Controllers\\\\App\\\\DecisionController::class; echo ''OK''; } catch\\(Exception $e\\) { echo $e->getMessage\\(\\); }\")",
+      "Bash(php artisan tinker --execute=\"echo ''DB OK: '' . DB::table\\(''decisions''\\)->count\\(\\) . '' décisions, '' . DB::table\\(''users''\\)->count\\(\\) . '' utilisateurs, '' . DB::table\\(''roles''\\)->count\\(\\) . '' rôles'';\")",
+      "Bash(php artisan route:list --path=login)",
+      "Bash(php artisan tinker --execute=\"return view\\(''auth.login''\\)->render\\(\\);\")",
+      "Bash(php -r \":*)",
+      "Bash(php artisan tinker --execute=\":*)",
+      "Bash(php artisan route:list --name=app.)",
+      "Bash(php artisan about)",
+      "Bash(php artisan optimize:clear)",
+      "Bash(php artisan route:list --name=app.admin)",
+      "Bash(php artisan test --filter \"DecisionScanUploadTest|DirectionDepartementIntegrityTest|DecisionScopeTest\")",
+      "Bash(php artisan test --filter StrategieTest --filter IndicateurStrategiqueTest --filter SourceFinancementTest)",
+      "Bash(php artisan test --filter \"StrategieTest|IndicateurStrategiqueTest|SourceFinancementTest\")",
+      "Bash(php artisan route:list --name=\"app.strategie|app.admin\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\HP\\.claude\\projects\\c--laragon-www-SUIVI-DECISIONS-CEEAC"
+    ]
+  }
+}
